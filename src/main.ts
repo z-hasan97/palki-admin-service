@@ -15,7 +15,8 @@ async function bootstrap() {
   const signer = app.get(MessageSignerService);
   const ac = app.get(AdminConsumer);
   const handlers: Record<string, any> = {
-    'admin.dashboard': ac, 'admin.users': ac, 'admin.reports': ac, 'admin.users.status': ac,
+    'admin.dashboard': ac, 'admin.users': ac, 'admin.reports': ac,
+    'admin.pendingApprovals': ac, 'admin.approveUser': ac, 'admin.rejectUser': ac, 'admin.users.status': ac,
   };
 
   async function handleAndReply(topic: string, payload: any, handler: any) {
